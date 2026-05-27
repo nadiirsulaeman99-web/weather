@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>weather</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+<body>
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+            <div class="list">
+                <ul>
+                    <li>{{message}}</li>
+                </ul>
+            </div>
+            {% endfor %}
+        {% endif %}
+        {% comment %} <header>
+            <h1>Weather App</h1>
+        </header> {% endcomment %}
+
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="nav-logo">Weather App</h1>
+
+                <ul class="nav-links">
+                    <li>
+                        <a href="{% url 'users:register' %}"><i class="fas fa-user-plus"></i></a>
+                    </li>
+                    <li>
+                        <a href="{% url 'users:login' %}"><i class="fas fa-sign-in-alt"></i></a>
+                    </li>
+                    <li>
+                        <a href="{% url 'users:logout' %}" class="logout-link"><i class="fas fa-sign-out-alt"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <form  method="GET" action="{% url 'weather_app:save' %}">
+            {% csrf_token %}
+            <input type="text"  name="city" placeholder="₰ Magaca Magalada"><input class="submit" type="submit">
+        </form>
+
+        <div class="list">
+            <ul>
+                <li>
+                    <i class="fa-solid fa-city"></i> {{last_data.city_name|capfirst }} 
+                </li>
+            </ul>
+        </div>
+        <div class="list">
+            <ul>
+                <li>
+                    <i class="fas fa-cloud-sun"></i>Temperature {{last_data.temperature}}&deg;C
+                </li>
+            </ul>
+        </div>
+        <div class="list">
+            <ul>
+                <li>
+                    <i class="fa-solid fa-fan"></i> Windspeed {{last_data.windspeed}}km/h
+                </li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

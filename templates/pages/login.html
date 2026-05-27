@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>weather</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/login_style.css' %}">
+    <script>
+        setTimeout(function() {
+            let alert = document.querySelector('.alert');
+            if (alert) {
+                alert.style.transition = "opacity 0.6s ease"; // Muddada uu lumaayo
+                alert.style.opacity = "0";
+                
+                // Ka dib markuu lunto, ka saar bogga si uusan meel u qabsan
+                setTimeout(() => alert.remove(), 600);
+            }
+        }, 4000); // Wuxuu bilaabayaa inuu lunto 4 ilbiriqsi ka dib
+    </script>
+    <body>
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+            <div class='alert'>
+                <div  class="list">
+                    <ul>
+                        <li >{{message}}</li>
+                    </ul>
+                </div>
+            </div>
+            {% endfor %}
+        {% endif %}
+                
+        <header>
+            <h1>Login</h1>
+        </header>
+        <form method="POST" action='{% url "users:login" %}'>
+            {% csrf_token %}
+            <input type="text"     id='username'  name="username" placeholder="₰ Username">
+            <input type="password" id='password'  name="password" placeholder="₰ password"><input id="submit" type="submit">
+        </form>
+    </div>
+    
+</body>
+</html>

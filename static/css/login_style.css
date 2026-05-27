@@ -1,0 +1,80 @@
+
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;}
+
+body {
+    width:100vw;
+    height:100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(248, 207, 2);}
+
+.container {
+    max-width: 400px ;
+    width:90%;
+    max-height: 500px ;
+    height:70%;
+    background-color:rgb(255, 255, 255, 0.2); 
+    padding: 20px;
+    border: 1px solid rgb(255, 255, 255, 0.2);
+    border-radius: 20px ;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter: blur(10px);}
+
+header h1 {font-size: 30px ;
+    font-weight: 16px ;
+    margin-bottom: 10px ; 
+    color: #3059fd ;
+    
+}
+
+
+#username {
+    width: 100%;
+    height: 40px ;
+    border: 3px solid rgb(255, 255, 255);
+    border-radius: 4px 4px 4px 4px ;
+    margin-bottom: 10px ;
+    font-size: medium;}
+
+#password {
+    width: 75%;
+    height: 40px ;
+    border: 3px solid rgb(255, 255, 255);
+    border-radius: 4px 0 0 4px ;
+    margin-bottom: 10px ;
+    font-size: medium;}
+
+input:focus {
+    box-shadow: 1rem 1rem 1rem  1rem  #6170ff outset ;
+    border-color: #6170ff;
+    outline: 0;
+    transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;}
+
+#submit {
+    width: 25%;
+    height: 40px ;
+    background-color: #3960ff;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px 0 4px 0;
+    font-size: 15px ;
+    cursor: pointer;}
+
+    
+.list {
+    width:100%;
+    height:12%;
+    background-color: rgb(198, 210, 249);
+    padding: 10px;
+    border-radius: 7px ;
+    margin-top: 5px ;
+}
+
+.list ul {list-style: none; }
